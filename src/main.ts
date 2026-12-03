@@ -8,7 +8,12 @@ const baseHref =
 
 document.documentElement.style.setProperty(
   '--app-base-path',
-  baseHref
+  baseHref.endsWith('/') ? baseHref : `${baseHref}/`
+);
+
+document.documentElement.style.setProperty(
+  '--banner-background-image',
+  `url("${baseHref}assets/images/banner.webp")`
 );
 
 bootstrapApplication(App, appConfig).catch((err) => console.error(err));
