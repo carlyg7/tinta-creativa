@@ -1,0 +1,298 @@
+
+:host {
+    display: block;
+    min-height: 100dvh;
+  }
+  
+  .intro {
+    position: relative;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #fff;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* PRESENTACIÓN */
+  
+  .intro-content {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    transition: opacity 0.5s ease;
+  
+    &.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: brand-appear 1.2s ease both;
+  
+    h1 {
+      margin: 20px 0 8px;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+    }
+  }
+  
+  /* LOGOTIPO */
+  
+  .logo-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    .brand-logo {
+      display: block;
+      width: clamp(190px, 30vw, 310px);
+      height: auto;
+      object-fit: contain;
+      transform: rotate(0deg);
+    }
+  
+    .brand-logo.is-rotating {
+      animation: spin-logo 0.8s ease-in-out;
+    }
+  
+    &:focus-visible {
+      outline: 2px solid #1a6db1;
+      outline-offset: 8px;
+      border-radius: 50%;
+    }
+  }
+  
+  /* BOTÓN PRINCIPAL */
+  
+  .intro-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 19px 28px;
+  
+    background: #fff;
+    border: 2px solid #171717;
+    border-radius: 2px;
+  
+    color: #171717;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  
+    .cta-arrow {
+      font-size: 1.4rem;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+  
+    &:hover {
+      background: #171717;
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  
+      .cta-arrow {
+        transform: translateX(5px);
+      }
+    }
+  
+    &:focus-visible {
+      outline: 3px solid #1a6db1;
+      outline-offset: 5px;
+    }
+  }
+  
+  /* MENÚ A PANTALLA COMPLETA */
+  
+  .menu-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: menu-appear 0.7s ease both;
+    background: #1a6db1;
+  }
+  
+  .menu-items {
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .menu-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    text-decoration: none;
+    color: #171717;
+  
+    span {
+      display: inline-block;
+      padding: 18px 25px;
+      border-radius: 3px;
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      font-weight: 600;
+  
+      transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+  
+    &:hover span {
+      background: #171717;
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.25);
+    }
+  
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: -8px;
+    }
+  }
+  
+  .menu-home {
+    background: #f55ead;
+  }
+  
+  .menu-catalog {
+    background: #1a6db1;
+  }
+  
+  .menu-contact {
+    background: #ffd00c;
+  }
+  
+  /* BOTÓN CERRAR */
+  
+  .menu-close {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    z-index: 2;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  
+    &:hover {
+      transform: rotate(90deg);
+    }
+  }
+  
+  /* MARCA DEL MENÚ */
+  
+  .menu-brand {
+    position: absolute;
+    bottom: 25px;
+    color: white;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+  }
+  
+  /* ANIMACIONES */
+  
+  @keyframes spin-logo {
+    from {
+      transform: rotate(0deg);
+    }
+  
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @keyframes brand-appear {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes menu-appear {
+    from {
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+    }
+  
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 600px) {
+    .intro-content {
+      gap: 40px;
+    }
+  
+    .brand h1 {
+      letter-spacing: 0.12em;
+      font-size: clamp(1.7rem, 7vw, 2.5rem);
+    }
+  
+    .intro-cta {
+      gap: 12px;
+      padding: 17px 20px;
+      font-size: 0.75rem;
+    }
+  
+    .menu-items {
+      flex-direction: column;
+    }
+  
+    .menu-item {
+      min-height: 33.333%;
+    }
+  }
+  
+  /* ACCESIBILIDAD */
+  
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  

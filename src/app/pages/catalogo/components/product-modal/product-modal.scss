@@ -1,0 +1,357 @@
+:host {
+    display: contents;
+  }
+  
+  .product-modal {
+    z-index: 1055;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  
+  .product-modal__backdrop {
+    z-index: 1050;
+  }
+  
+  .product-modal__dialog {
+    width: 100%;
+    max-width: 1150px;
+    margin: 20px auto;
+  }
+  
+  .product-modal__content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+  }
+  
+  .product-modal__header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #eaeaea;
+  }
+  
+  .product-modal__title {
+    margin: 0;
+    color: #171717;
+    font-size: 23px;
+    font-weight: 800;
+  }
+  
+  .product-modal__subtitle {
+    margin-top: 5px;
+    color: #777;
+    font-size: 14px;
+  }
+  
+  .product-modal__body {
+    padding: 22px;
+  }
+  
+  .product-modal__grid {
+    --product-image-height: 620px;
+    height: var(--product-image-height);
+  }
+  
+  /* COLUMNAS */
+  
+  .product-modal__left-column,
+  .product-modal__right-column {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+  
+  /* IMAGEN IZQUIERDA */
+  
+  .product-modal__image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 7px;
+    background: #000;
+    cursor: zoom-in;
+  
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  
+  .product-modal__left-image {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 7px;
+  
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  
+  /* COLUMNA DERECHA */
+  
+  .product-modal__right-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .product-modal__right-image {
+    width: 100%;
+    height: calc((100% - 12px) / 2);
+  }
+  
+  /* Cuando solo hay una imagen, conserva la mitad de altura y se centra */
+  
+  .product-modal__right-images--single {
+    justify-content: center;
+  
+    .product-modal__right-image {
+      flex: 0 0 calc((100% - 12px) / 2);
+    }
+  }
+  
+  /* INDICADOR DE ZOOM */
+  
+  .product-modal__zoom-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+  }
+  
+  .product-modal__image:hover .product-modal__zoom-hint {
+    opacity: 1;
+  }
+  
+  /* ZOOM */
+  
+  .product-modal__zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 1070;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px;
+    background: rgba(0, 0, 0, 0.95);
+    cursor: zoom-out;
+  }
+  
+  .product-modal__zoom-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    background: #000;
+    cursor: default;
+  }
+  
+  .product-modal__zoom-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  
+    .material-symbols-outlined {
+      font-size: 25px;
+    }
+  }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 767.98px) {
+    .product-modal {
+      padding: 10px;
+    }
+  
+    .product-modal__dialog {
+      margin: 10px auto;
+    }
+  
+    .product-modal__header {
+      padding: 16px;
+    }
+  
+    .product-modal__title {
+      font-size: 19px;
+    }
+  
+    .product-modal__body {
+      padding: 12px;
+    }
+  
+    .product-modal__grid {
+      height: auto;
+    }
+  
+    /* ARRIBA: IMAGEN IZQUIERDA */
+  
+    .product-modal__left-column {
+      height: 360px;
+    }
+  
+    .product-modal__left-image {
+      height: 100%;
+    }
+  
+    /* ABAJO: IMÁGENES EN LA MISMA FILA */
+  
+    .product-modal__right-column {
+      height: 180px;
+    }
+  
+    .product-modal__right-images {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+  
+    .product-modal__right-image {
+      flex: 0 0 calc(50% - 6px);
+      width: calc(50% - 6px);
+      height: 100%;
+    }
+  
+    /* Si solo hay una, sigue ocupando la mitad del ancho */
+  
+    .product-modal__right-images--single {
+      justify-content: center;
+  
+      .product-modal__right-image {
+        flex: 0 0 calc(50% - 6px);
+        width: calc(50% - 6px);
+        height: 100%;
+      }
+    }
+  
+    .product-modal__zoom {
+      padding: 25px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .product-modal__zoom-hint {
+      transition: none;
+    }
+  }
+
+  /* CONTROL DE ALTURA DEL MODAL */
+.product-modal {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+.product-modal__dialog {
+  max-height: calc(100vh - 40px);
+  margin: 0 auto;
+}
+
+.product-modal__content {
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.product-modal__body {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.product-modal__grid {
+  height: min(620px, calc(100vh - 220px));
+  min-height: 300px;
+}
+
+.product-modal__left-column,
+.product-modal__right-column {
+  min-height: 0;
+  height: 100%;
+}
+
+.product-modal__left-image {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 7px;
+}
+
+.product-modal__right-images {
+  height: 100%;
+  min-height: 0;
+}
+
+.product-modal__right-image {
+  min-height: 0;
+}
+
+/* MÓVILES */
+@media (max-width: 767.98px) {
+  .product-modal {
+    padding: 10px;
+  }
+
+  .product-modal__dialog {
+    max-height: calc(100vh - 20px);
+  }
+
+  .product-modal__content {
+    max-height: calc(100vh - 20px);
+  }
+
+  .product-modal__grid {
+    height: auto;
+    min-height: 0;
+  }
+
+  .product-modal__left-column {
+    height: 360px;
+  }
+
+  .product-modal__right-column {
+    height: 180px;
+  }
+}

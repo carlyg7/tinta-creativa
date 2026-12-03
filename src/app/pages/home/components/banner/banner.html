@@ -1,0 +1,164 @@
+
+<section class="banner d-flex position-relative overflow-hidden">
+
+    <!-- PANEL IZQUIERDO -->
+    <div class="banner__content d-flex flex-column justify-content-center position-relative">
+  
+      <div class="banner__text w-100">
+  
+        <h1 class="banner__title mb-0">
+            <span class="banner__title-first">
+                <span class="banner__title-pink">TINTA</span>
+                <img
+                class="banner__logo"
+                src="/assets/images/tinta-creativa-isotipo-white.webp"
+                alt="Logo Tinta Creativa"
+                />
+            </span>
+            
+            <span class="banner__title-yellow">CREATIVA</span>
+        </h1>
+  
+        <div class="banner__separator"></div>
+  
+        <p class="banner__description mb-0">
+          Hay ideas que merecen salir del papel y convertirse en algo que puedas llevar contigo.
+          Creamos diseños inspirados en la música, en sus bandas, sus letras y su universo,
+          además de propuestas originales para camisetas y todo tipo de prendas textiles.
+          Porque cada diseño tiene algo que contar y cada persona, su propia forma de expresarlo.
+        </p>
+  
+        <!-- BOTONES -->
+        <div class="banner__footer d-flex align-items-center flex-wrap gap-3">
+  
+          <a
+            routerLink="/catalogo"
+            class="banner__button banner__button--primary d-inline-flex align-items-center justify-content-center"
+          >
+            VER CATÁLOGO
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+  
+          <a
+            href="https://wa.me/34622566318"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="banner__button banner__button--secondary d-inline-flex align-items-center justify-content-center"
+          >
+            <svg
+              class="banner__whatsapp-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.48 0 .13 5.35.13 11.93c0 2.1.55 4.15 1.6 5.96L.03 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93a11.87 11.87 0 0 0-3.47-8.42ZM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.9-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.93 9.92Zm5.44-7.43c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.68-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.88.12.57-.08 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"
+              />
+            </svg>
+            CONTACTAR
+          </a>
+  
+        </div>
+      </div>
+    </div>
+  
+    <!-- FOTOGRAFÍA Y FRANJAS DECORATIVAS -->
+    <svg
+      class="banner__shapes position-absolute"
+      viewBox="0 0 1000 375"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+  
+      <defs>
+        <clipPath id="bannerPhotoClip">
+          <path
+            d="
+              M 535 0
+              L 900 0
+              C 855 65, 835 120, 835 185
+              C 835 245, 855 315, 900 375
+              L 535 375
+              C 495 305, 455 245, 455 185
+              C 455 115, 490 50, 535 0
+              Z
+            "
+          />
+        </clipPath>
+      </defs>
+  
+      <!-- FOTOGRAFÍA -->
+      <image
+      href="/assets/images/banner.webp"
+      x="370"
+      y="0"
+      width="550"
+      height="375"
+      preserveAspectRatio="xMidYMid slice"
+      clip-path="url(#bannerPhotoClip)"
+    />
+  
+      <!-- FRANJA OSCURA IZQUIERDA -->
+      <path
+        class="banner__stripe banner__stripe--dark"
+        d="
+          M 475 0
+          L 535 0
+          C 490 65, 455 125, 455 185
+          C 455 245, 495 315, 535 375
+          L 475 375
+          C 435 300, 400 240, 400 185
+          C 400 115, 435 50, 475 0
+          Z
+        "
+      />
+  
+      <!-- FRANJA CLARA IZQUIERDA -->
+      <path
+        class="banner__stripe banner__stripe--light"
+        d="
+          M 535 0
+          L 565 0
+          C 520 65, 485 125, 485 185
+          C 485 245, 525 315, 565 375
+          L 535 375
+          C 495 315, 455 245, 455 185
+          C 455 125, 490 65, 535 0
+          Z
+        "
+      />
+  
+      <!-- FRANJA OSCURA DERECHA -->
+      <path
+        class="banner__stripe banner__stripe--dark"
+        d="
+          M 900 0
+          L 940 0
+          C 895 65, 875 120, 875 185
+          C 875 245, 895 315, 940 375
+          L 900 375
+          C 855 315, 835 245, 835 185
+          C 835 120, 855 65, 900 0
+          Z
+        "
+      />
+  
+      <!-- FRANJA CLARA DERECHA -->
+      <path
+        class="banner__stripe banner__stripe--light"
+        d="
+          M 940 0
+          L 1000 0
+          L 1000 375
+          L 940 375
+          C 895 315, 875 245, 875 185
+          C 875 120, 895 65, 940 0
+          Z
+        "
+      />
+  
+    </svg>
+  
+  </section>
+  

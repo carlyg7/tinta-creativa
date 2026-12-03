@@ -1,0 +1,30 @@
+<article
+  class="tc-product-card"
+  tabindex="0"
+  role="button"
+  [attr.aria-label]="'Ver diseño: ' + product().name"
+  (click)="selected.emit(product())"
+  (keydown.enter)="selected.emit(product())"
+  (keydown.space)="selected.emit(product()); $event.preventDefault()"
+>
+  <div class="tc-product-card__inner">
+    <figure class="tc-product-card__figure">
+      <img
+        class="tc-product-card__image"
+        [src]="product().image"
+        [alt]="product().name"
+        loading="lazy"
+      />
+    </figure>
+
+    <div class="tc-product-card__info">
+      <h3 class="tc-product-card__name">
+        {{ product().name }}
+      </h3>
+
+      <span class="tc-product-card__category">
+        {{ product().subname }}
+      </span>
+    </div>
+  </div>
+</article>

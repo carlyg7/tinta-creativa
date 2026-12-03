@@ -1,0 +1,86 @@
+
+<main class="intro">
+
+    <!-- Pantalla de presentación -->
+    <section class="intro-content" [class.hidden]="menuOpen()">
+  
+      <div class="brand">
+  
+        <!-- Logotipo -->
+        <button
+          class="logo-button"
+          type="button"
+          aria-label="Girar logotipo de Tinta Creativa"
+          (mouseenter)="spinLogo()"
+          (click)="spinLogo()"
+        >
+          <img
+            src="/assets/images/tinta-creativa-isotipo.webp"
+            alt="Logotipo de Tinta Creativa"
+            class="brand-logo"
+            [class.is-rotating]="logoRotating()"
+            (animationend)="onLogoAnimationEnd($event)"
+          />
+        </button>
+  
+        <h1>TINTA CREATIVA</h1>
+  
+      </div>
+  
+      <!-- Botón principal -->
+      <button
+        class="intro-cta"
+        type="button"
+        (click)="toggleMenu()"
+      >
+        <span>{{ entryButtonText() }}</span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+  
+    </section>
+  
+    <!-- Menú a pantalla completa -->
+    @if (menuOpen()) {
+  
+      <section class="menu-screen">
+  
+        <!-- Cerrar menú -->
+        <button
+          class="menu-close"
+          type="button"
+          aria-label="Cerrar menú"
+          (click)="toggleMenu()"
+        >
+          &times;
+        </button>
+  
+        <!-- Opciones del menú -->
+        <nav class="menu-items" aria-label="Navegación principal">
+  
+          @for (item of menuItems; track item.path) {
+  
+            <a
+              class="menu-item"
+              [class.menu-home]="item.variant === 'home'"
+              [class.menu-catalog]="item.variant === 'catalog'"
+              [class.menu-contact]="item.variant === 'contact'"
+              [routerLink]="item.path"
+            >
+              <span>{{ item.label }}</span>
+            </a>
+  
+          }
+  
+        </nav>
+  
+        <!-- Firma de marca -->
+        <div class="menu-brand">
+          TINTA CREATIVA
+        </div>
+  
+      </section>
+  
+    }
+  
+  </main>
+  

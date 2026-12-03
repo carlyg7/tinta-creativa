@@ -1,0 +1,401 @@
+
+/*
+From Uiverse.io by bhaveshxrawat
+https://uiverse.io/bhaveshxrawat/dangerous-quail-58
+MIT License, Copyright (c) bhaveshxrawat (Bhavesh Rawat)
+*/
+
+:host {
+    display: block;
+    width: 100%;
+  }
+  
+  /* =========================================
+     BANNER PRINCIPAL
+  ========================================= */
+  
+  .banner {
+    aspect-ratio: 2.67 / 1;
+    min-height: 290px;
+    max-height: 560px;
+    isolation: isolate;
+    border-radius: 20px;
+    background: transparent;
+  
+    // Borde animado
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: 0;
+      width: 140px;
+      height: 320%;
+      top: 50%;
+      left: 50%;
+      background: linear-gradient(180deg, #f55ead, #ffd00c);
+      transform-origin: center;
+      animation: rotBGimg 12s linear infinite;
+    }
+  
+    // Fondo interior
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 10px;
+      border-radius: 15px;
+      background: #292a32;
+    }
+  }
+
+  .banner__title {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .banner__title-first {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  
+  .banner__logo {
+    height: 0.85em;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  
+  /* =========================================
+     ANIMACIÓN DEL BORDE
+  ========================================= */
+  
+  @keyframes rotBGimg {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+  
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+  
+  /* =========================================
+     PANEL IZQUIERDO
+  ========================================= */
+  
+  .banner__content {
+    z-index: 3;
+    flex: 0 0 42%;
+    width: 42%;
+    max-width: 42%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 5% 2% 5% 5.2%;
+    color: #fff;
+  }
+  
+  .banner__text {
+    max-width: 560px;
+    min-width: 0;
+  }
+  
+  /* =========================================
+     TÍTULO
+  ========================================= */
+  
+  .banner__title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(32px, 4vw, 62px);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  
+  .banner__title-pink {
+    color: #f55ead;
+  }
+  
+  .banner__title-yellow {
+    color: #ffd00c;
+  }
+  
+  /* =========================================
+     SEPARADOR
+  ========================================= */
+  
+  .banner__separator {
+    width: 90px;
+    height: 2px;
+    margin: 20px 0 13px;
+    background: #fff;
+  }
+  
+  /* =========================================
+     DESCRIPCIÓN
+  ========================================= */
+  
+  .banner__description {
+    max-width: 540px;
+    color: #e0e0e4;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(11px, 0.9vw, 14px);
+    font-weight: 400;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+  
+  /* =========================================
+     BOTONES
+  ========================================= */
+  
+  .banner__footer {
+    margin-top: 25px;
+  }
+  
+  .banner__button {
+    min-height: 42px;
+    padding: 0 19px;
+    border: 2px solid #1a6db1;
+    border-radius: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    text-decoration: none;
+    white-space: nowrap;
+  
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+  
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+  
+  /* BOTÓN CATÁLOGO */
+  
+  .banner__button--primary {
+    gap: 9px;
+    background: #1a6db1;
+    color: #fff;
+  
+    &:hover {
+      background: transparent;
+      color: #fff;
+      border-color: #1a6db1;
+    }
+  }
+  
+  /* BOTÓN CONTACTAR */
+  
+  .banner__button--secondary {
+    gap: 8px;
+    background: transparent;
+    color: #fff;
+  
+    &:hover {
+      background: #1a6db1;
+      color: #fff;
+    }
+  }
+  
+  .banner__whatsapp-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+  
+  /* =========================================
+     FOTOGRAFÍA Y FRANJAS SVG
+  ========================================= */
+  
+  .banner__shapes {
+    top: 10px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    z-index: 2;
+    border-radius: 15px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .banner__stripe--dark {
+    fill: #15528c;
+    opacity: 0.95;
+  }
+  
+  .banner__stripe--light {
+    fill: #287fc0;
+    opacity: 0.95;
+  }
+  
+  /* =========================================
+     TABLET
+  ========================================= */
+  
+  @media (max-width: 1100px) {
+    .banner {
+      aspect-ratio: auto;
+      min-height: 420px;
+      max-height: none;
+    }
+  
+    .banner__content {
+      flex-basis: 44%;
+      width: 44%;
+      max-width: 44%;
+      padding: 40px 2% 40px 4%;
+    }
+  
+    .banner__title {
+      font-size: clamp(30px, 4.5vw, 46px);
+    }
+  
+    .banner__description {
+      font-size: 12px;
+      line-height: 1.7;
+    }
+  
+    .banner__footer {
+      margin-top: 20px;
+    }
+  
+    .banner__button {
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: 10px;
+    }
+  }
+  
+  /* =========================================
+     MÓVIL
+  ========================================= */
+  
+  @media (max-width: 650px) {
+    .banner {
+      aspect-ratio: auto;
+      min-height: 560px;
+      max-height: none;
+      background: transparent;
+    }
+  
+    // Fotografía y oscurecimiento dentro del borde
+    .banner::after {
+      background:
+        linear-gradient(
+          rgba(25, 25, 32, 0.72),
+          rgba(25, 25, 32, 0.78)
+        ),
+        url('/assets/images/banner.webp') center center / cover no-repeat;
+    }
+  
+    // Panel de texto
+    .banner__content {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 40px 28px;
+      justify-content: center;
+    }
+  
+    .banner__text {
+      width: 100%;
+      max-width: 100%;
+    }
+  
+    // Título
+    .banner__title {
+      font-size: clamp(38px, 9vw, 52px);
+      line-height: 1;
+    }
+  
+    .banner__separator {
+      margin: 18px 0 14px;
+    }
+  
+    // Descripción
+    .banner__description {
+      max-width: 100%;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+  
+    // Botones
+    .banner__footer {
+      margin-top: 24px;
+      gap: 10px !important;
+    }
+  
+    .banner__button {
+      min-height: 42px;
+      padding: 0 13px;
+      font-size: 10px;
+    }
+  
+    // Ocultamos las franjas azules
+    .banner__shapes {
+      display: none;
+    }
+  
+    // Mantenemos el borde animado
+    .banner::before {
+      width: 100px;
+      height: 320%;
+    }
+  }
+  
+  /* =========================================
+     MÓVILES ESTRECHOS
+  ========================================= */
+  
+  @media (max-width: 380px) {
+    .banner {
+      min-height: 580px;
+    }
+  
+    .banner__content {
+      padding: 35px 20px;
+    }
+  
+    .banner__title {
+      font-size: 38px;
+    }
+  
+    .banner__description {
+      font-size: 12px;
+    }
+  
+    .banner__footer {
+      gap: 9px !important;
+    }
+  
+    .banner__button {
+      padding: 0 11px;
+      font-size: 9px;
+    }
+  }
+  
+  /* =========================================
+     ACCESIBILIDAD
+  ========================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .banner::before {
+      animation: none;
+    }
+  
+    .banner__button {
+      transition: none;
+    }
+  }
+  

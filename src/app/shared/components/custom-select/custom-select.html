@@ -1,0 +1,56 @@
+
+<div
+  class="custom-select"
+  [class.is-open]="isOpen()"
+>
+  @if (label()) {
+    <label class="custom-select__label">
+      {{ label() }}
+    </label>
+  }
+
+  <div class="custom-select__control">
+
+    <button
+      type="button"
+      class="custom-select__trigger"
+      (click)="toggleDropdown()"
+      (keydown)="onKeydown($event)"
+      [attr.aria-expanded]="isOpen()"
+      aria-haspopup="listbox"
+    >
+      <span>{{ displayValue }}</span>
+
+      <span class="material-symbols-outlined custom-select__arrow">
+        expand_more
+      </span>
+    </button>
+
+    @if (isOpen()) {
+      <div
+        class="custom-select__options"
+        role="listbox"
+        [attr.aria-label]="label() || 'Opciones disponibles'"
+        aria-multiselectable="true"
+      >
+        @for (option of options(); track option) {
+          <button
+            type="button"
+            class="custom-select__option"
+            [class.is-selected]="isSelected(option)"
+            role="option"
+            [attr.aria-selected]="isSelected(option)"
+            (click)="selectOption(option)"
+          >
+            {{ option }}
+
+            @if (isSelected(option)) {
+              <span class="material-symbols-outlined">check</span>
+            }
+          </button>
+        }
+      </div>
+    }
+
+  </div>
+</div>

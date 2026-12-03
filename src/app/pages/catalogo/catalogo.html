@@ -1,0 +1,181 @@
+
+<app-header></app-header>
+
+<main class="catalogo">
+
+  <!-- BLOQUE PRINCIPAL -->
+  <section class="catalogo__filter-panel">
+
+    <!-- TÍTULO -->
+    <div class="catalogo__intro">
+      <h1 class="catalogo__title">
+        NUESTRA COLECCIÓN
+      </h1>
+    </div>
+
+    <!-- SEPARADOR -->
+    <div class="catalogo__filter-heading">
+      <span class="catalogo__filter-line"></span>
+
+      <span class="catalogo__filter-eyebrow">
+        DISEÑOS ORIGINALES DE TINTA CREATIVA
+      </span>
+
+      <span class="catalogo__filter-line"></span>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="catalogo__filters">
+
+      <!-- BUSCADOR -->
+      <div class="catalogo__search">
+        <span class="material-symbols-outlined catalogo__search-icon">
+          search
+        </span>
+
+        <input
+          type="search"
+          placeholder="¿Qué diseño estás buscando?"
+          aria-label="Buscar diseños"
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </div>
+
+      <!-- CATEGORÍAS -->
+      <div class="catalogo__categories">
+        <app-custom-select
+          label="Artista/Grupo:"
+          [options]="categories()"
+          [value]="selectedCategory()"
+          (valueChange)="selectedCategory.set($event)"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================
+       CUANDO HAY FILTROS ACTIVOS
+  ====================================== -->
+
+  @if (hasActiveFilters()) {
+
+    <!-- RESULTADOS FILTRADOS -->
+    <section
+      class="catalogo__gallery"
+      aria-label="Resultados de búsqueda"
+    >
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          (selected)="openProduct($event)"
+          (selected)="openProduct($event)"
+        />
+      }
+      @empty {
+        <p class="catalogo__empty">
+          No se han encontrado diseños.
+        </p>
+      }
+    </section>
+
+    <!-- DESTACADOS DEBAJO -->
+    <section class="catalogo__featured">
+
+      <div class="catalogo__section-heading">
+        <span class="catalogo__section-line"></span>
+
+        <h2>DISEÑOS DESTACADOS</h2>
+
+        <span class="catalogo__section-line"></span>
+      </div>
+
+      <div class="catalogo__featured-gallery">
+        @for (product of featuredProducts(); track product.id) {
+          <app-product-card
+            [product]="product"
+            (selected)="openProduct($event)"
+            (selected)="openProduct($event)"
+          />
+        }
+      </div>
+
+    </section>
+
+  } @else {
+
+    <!-- =====================================
+         SIN FILTROS: DISEÑOS DESTACADOS
+    ====================================== -->
+
+    <section class="catalogo__featured">
+
+      <div class="catalogo__section-heading">
+        <span class="catalogo__section-line"></span>
+
+        <h2>DISEÑOS DESTACADOS</h2>
+
+        <span class="catalogo__section-line"></span>
+      </div>
+
+      <div class="catalogo__featured-gallery">
+        @for (product of featuredProducts(); track product.id) {
+          <app-product-card
+            [product]="product"
+            (selected)="openProduct($event)"
+            (selected)="openProduct($event)"
+          />
+        }
+      </div>
+
+    </section>
+
+    <!-- SEPARADOR: TODA LA COLECCIÓN -->
+    <div class="catalogo__all-heading">
+
+      <span class="catalogo__all-line"></span>
+
+      <div class="catalogo__all-title">
+        <h2>TODA LA COLECCIÓN</h2>
+        <p>Descubre todos nuestros diseños</p>
+      </div>
+
+      <span class="catalogo__all-line"></span>
+
+    </div>
+
+    <!-- CATÁLOGO GENERAL -->
+    <section
+      class="catalogo__gallery"
+      aria-label="Galería de diseños"
+    >
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          (selected)="openProduct($event)"
+          (selected)="openProduct($event)"
+        />
+      }
+    </section>
+
+  }
+
+</main>
+@if (selectedProduct(); as product) {
+  <app-product-modal
+    [product]="product"
+    (close)="closeProduct()"
+  />
+}
+
+<!-- =====================================
+     MODAL DE PRODUCTO
+====================================== -->
+
+@if (selectedProduct(); as product) {
+  <app-product-modal
+    [product]="product"
+    (close)="closeProduct()"
+  />
+}

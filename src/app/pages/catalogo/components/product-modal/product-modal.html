@@ -1,0 +1,147 @@
+
+<div
+  class="modal d-block product-modal"
+  tabindex="0"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="product().name"
+  (click)="onBackdropClick($event)"
+  (keydown)="onKeydown($event)"
+>
+  <div class="modal-dialog modal-xl modal-dialog-centered product-modal__dialog">
+    <div class="modal-content product-modal__content">
+
+      <!-- CABECERA -->
+      <div class="modal-header product-modal__header">
+        <div>
+          <h2 class="modal-title product-modal__title">
+            {{ product().name }}
+          </h2>
+
+          @if (product().subname) {
+            <p class="product-modal__subtitle mb-0">
+              {{ product().subname }}
+            </p>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Cerrar"
+          (click)="closeModal()"
+        ></button>
+      </div>
+
+      <!-- IMÁGENES -->
+      <div class="modal-body product-modal__body">
+        <div class="row g-3 product-modal__grid">
+
+          <!-- IZQUIERDA: CAMISETA COMPLETA -->
+          @if (product().detailLeftImage; as leftImage) {
+            <div class="col-12 col-md-8 product-modal__left-column">
+              <button
+                type="button"
+                class="product-modal__image product-modal__left-image"
+                (click)="openZoom(leftImage)"
+                aria-label="Ampliar imagen de la camiseta"
+              >
+                <img
+                  [src]="leftImage"
+                  [alt]="product().name + ' - camiseta completa'"
+                />
+
+                <span class="product-modal__zoom-hint">
+                  <span class="material-symbols-outlined">zoom_in</span>
+                  Ampliar
+                </span>
+              </button>
+            </div>
+          }
+
+          <!-- DERECHA: DISEÑO Y DETALLE -->
+          <div
+            [class.col-md-4]="product().detailLeftImage"
+            [class.col-12]="!product().detailLeftImage"
+            class="product-modal__right-column"
+          >
+            <div
+              class="product-modal__right-images"
+              [class.product-modal__right-images--single]="!product().detailRightImage"
+            >
+
+              <!-- IMAGEN DEL CATÁLOGO -->
+              <button
+                type="button"
+                class="product-modal__image product-modal__right-image"
+                (click)="openZoom(product().image)"
+                aria-label="Ampliar diseño del catálogo"
+              >
+                <img
+                  [src]="product().image"
+                  [alt]="product().name + ' - diseño del catálogo'"
+                />
+
+                <span class="product-modal__zoom-hint">
+                  <span class="material-symbols-outlined">zoom_in</span>
+                </span>
+              </button>
+
+              <!-- DETALLE ADICIONAL -->
+              @if (product().detailRightImage; as rightImage) {
+                <button
+                  type="button"
+                  class="product-modal__image product-modal__right-image"
+                  (click)="openZoom(rightImage)"
+                  aria-label="Ampliar detalle adicional"
+                >
+                  <img
+                    [src]="rightImage"
+                    [alt]="product().name + ' - detalle adicional'"
+                  />
+
+                  <span class="product-modal__zoom-hint">
+                    <span class="material-symbols-outlined">zoom_in</span>
+                  </span>
+                </button>
+              }
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IMAGEN AMPLIADA -->
+  @if (zoomedImage(); as image) {
+    <div
+      class="product-modal__zoom"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Imagen ampliada"
+      (click)="closeZoom()"
+    >
+      <button
+        type="button"
+        class="product-modal__zoom-close"
+        aria-label="Cerrar ampliación"
+        (click)="closeZoom()"
+      >
+        <span class="material-symbols-outlined">close</span>
+      </button>
+
+      <img
+        [src]="image"
+        [alt]="product().name"
+        class="product-modal__zoom-image"
+        (click)="$event.stopPropagation()"
+      />
+    </div>
+  }
+
+</div>
+
+<div class="modal-backdrop show product-modal__backdrop"></div>

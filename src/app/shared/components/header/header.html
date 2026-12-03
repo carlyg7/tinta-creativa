@@ -1,0 +1,60 @@
+
+<header
+  class="header"
+  [class.menu-open]="menuOpen()"
+  [class.menu-closing]="menuClosing()"
+>
+  <!-- CABECERA MÓVIL -->
+
+  <div class="mobile-header">
+    <button
+      class="mobile-menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+    >
+      <img
+        [src]="menuOpen()
+          ? '/assets/images/logo-cerrar-responsive.webp'
+          : '/assets/images/logo-menu-responsive.webp'"
+        [alt]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      />
+    </button>
+
+    <span class="mobile-page-title">
+      {{ pageTitle }}
+    </span>
+  </div>
+
+  <!-- NAVEGACIÓN -->
+
+  <nav
+    class="navigation"
+    aria-label="Navegación principal"
+    (transitionend)="onMenuTransitionEnd($event)"
+  >
+    @for (item of menuItems; track item.path) {
+      <a
+        class="navigation-item"
+        [class.navigation-home]="item.variant === 'home'"
+        [class.navigation-catalog]="item.variant === 'catalog'"
+        [class.navigation-contact]="item.variant === 'contact'"
+        [class.is-active]="currentPath === item.path"
+        [href]="item.path"
+        (click)="navigateTo($event, item.path)"
+      >
+        <span class="navigation-label">
+          {{ item.label }}
+        </span>
+
+        <span
+          class="material-symbols-outlined navigation-icon"
+          aria-hidden="true"
+        >
+          {{ item.icon }}
+        </span>
+      </a>
+    }
+  </nav>
+</header>
